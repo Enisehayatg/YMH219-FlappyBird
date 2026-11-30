@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="using:FlappyBird.Views"
         mc:Ignorable="d"
         d:DesignWidth="480"
         d:DesignHeight="640"
@@ -11,12 +12,102 @@
         Height="640"
         CanResize="False"
         WindowStartupLocation="CenterScreen">
-    <Grid Background="#70C5CE">
-        <TextBlock Text="Flappy Bird - Proje İskeleti Hazır"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Foreground="White" />
+    <Grid>
+        <!-- Oyun Dünyası Tuvali -->
+        <views:GameCanvas x:Name="GameCanvasView"
+                          PointerPressed="GameCanvasView_OnPointerPressed" />
+
+        <!-- Üst Skor ve En Yüksek Skor Göstergesi -->
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,20,0,0"
+                    Spacing="4"
+                    IsHitTestVisible="False">
+            <TextBlock x:Name="ScoreText"
+                       Text="0"
+                       HorizontalAlignment="Center"
+                       FontSize="44"
+                       FontWeight="ExtraBold"
+                       Foreground="White" />
+            <Border Background="#77000000"
+                    CornerRadius="12"
+                    Padding="12,4"
+                    HorizontalAlignment="Center">
+                <TextBlock x:Name="HighScoreText"
+                           Text="En Yüksek: 0"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="#FFF4B8" />
+            </Border>
+        </StackPanel>
+
+        <!-- Hazır Ekranı -->
+        <Border x:Name="ReadyOverlay"
+                Background="#99000000"
+                CornerRadius="16"
+                Padding="28,22"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False">
+            <StackPanel Spacing="10" HorizontalAlignment="Center">
+                <TextBlock Text="FLAPPY BIRD"
+                           FontSize="30"
+                           FontWeight="ExtraBold"
+                           Foreground="#F7D51D"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="Zıplamak için SPACE veya ↑ tuşuna basın"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="White"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- Game Over Ekranı -->
+        <Border x:Name="GameOverOverlay"
+                IsVisible="False"
+                Background="#CC1A1A2E"
+                BorderBrush="#F7D51D"
+                BorderThickness="2"
+                CornerRadius="16"
+                Padding="32,24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <StackPanel Spacing="12" HorizontalAlignment="Center">
+                <TextBlock Text="Game Over"
+                           FontSize="32"
+                           FontWeight="ExtraBold"
+                           Foreground="#FF6B6B"
+                           HorizontalAlignment="Center" />
+
+                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                    <TextBlock x:Name="FinalScoreText"
+                               Text="Skor: 0"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center" />
+                    <TextBlock x:Name="FinalHighScoreText"
+                               Text="En Yüksek Skor: 0"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="#FFF4B8"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <Button x:Name="RestartButton"
+                        Content="Yeniden Başlat (R)"
+                        Click="RestartButton_OnClick"
+                        Focusable="False"
+                        IsTabStop="False"
+                        HorizontalAlignment="Center"
+                        Padding="18,10"
+                        FontSize="15"
+                        FontWeight="Bold"
+                        Background="#73BF2E"
+                        Foreground="White"
+                        CornerRadius="8" />
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>
